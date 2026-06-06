@@ -1,0 +1,10 @@
+openai
+fastapi
+uvicorn
+pymongo
+httpx
+python-dotenv
+langgraph
+pydantic
+pypdf
+python-multipart

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "eval_001",
+    "input": "From: alice@techcorp.com\nTo: support@ourcompany.com\nSubject: Cannot login to my account\n\nHi, I've been trying to login since yesterday but keep getting 'invalid password'. My name is Alice Johnson, phone 9123456780. Please help urgently.",
+    "ground_truth": {
+      "basic_info": { "name": "Alice Johnson", "email": "alice@techcorp.com", "phone": "9123456780", "date": null },
+      "content": {
+        "raw_text": "I've been trying to login since yesterday but keep getting 'invalid password'. Please help urgently.",
+        "cleaned_text": "Customer unable to login since yesterday, receiving invalid password error.",
+        "summary": "Login failure complaint, urgent support needed."
+      },
+      "classification": { "intent": "complaint", "category": "technical", "urgency": "high" },
+      "custom_flags": ["login_issue", "urgent"],
+      "entities": { "issue_type": "login failure" },
+      "metadata": { "source": "email" },
+      "confidence_score": 0.95
+    }
+  },
+  {
+    "id": "eval_002",
+    "input": "Hey, I want to cancel my subscription. I've been a customer for 2 years but the price is too high now. Contact me at bob@gmail.com",
+    "ground_truth": {
+      "basic_info": { "name": null, "email": "bob@gmail.com", "phone": null, "date": null },
+      "content": {
+        "raw_text": "I want to cancel my subscription. I've been a customer for 2 years but the price is too high now.",
+        "cleaned_text": "Customer requests subscription cancellation due to high pricing after 2 years.",
+        "summary": "Cancellation request citing price concern from a long-term customer."
+      },
+      "classification": { "intent": "cancellation", "category": "billing", "urgency": "medium" },
+      "custom_flags": ["churn_risk", "price_complaint"],
+      "entities": { "customer_tenure": "2 years" },
+      "metadata": { "source": "direct_message" },
+      "confidence_score": 0.9
+    }
+  },
+  {
+    "id": "eval_003",
+    "input": "From: raj@startup.io\nTo: sales@company.com\nSubject: Demo request for 50 users\n\nHello, we are a startup of 50 people and need a demo of your product. I am Raj Patel, CTO. Reach me at 9988776655.",
+    "ground_truth": {
+      "basic_info": { "name": "Raj Patel", "email": "raj@startup.io", "phone": "9988776655", "date": null },
+      "content": {
+        "raw_text": "We are a startup of 50 people and need a demo of your product.",
+        "cleaned_text": "Startup with 50 users requesting product demo.",
+        "summary": "CTO of a 50-person startup requesting a product demo."
+      },
+      "classification": { "intent": "inquiry", "category": "sales", "urgency": "medium" },
+      "custom_flags": ["demo_request", "enterprise_lead"],
+      "entities": { "company_size": "50", "role": "CTO" },
+      "metadata": { "source": "email" },
+      "confidence_score": 0.92
+    }
+  },
+  {
+    "id": "eval_004",
+    "input": "Your product is amazing! I've been using it for 6 months and it has transformed my workflow. Just wanted to say thank you. - Maria",
+    "ground_truth": {
+      "basic_info": { "name": "Maria", "email": null, "phone": null, "date": null },
+      "content": {
+        "raw_text": "Your product is amazing! I've been using it for 6 months and it has transformed my workflow. Just wanted to say thank you.",
+        "cleaned_text": "Customer praises the product after 6 months of usage.",
+        "summary": "Positive feedback from a 6-month customer expressing gratitude."
+      },
+      "classification": { "intent": "feedback", "category": "general", "urgency": "low" },
+      "custom_flags": ["positive_feedback", "loyal_customer"],
+      "entities": { "usage_duration": "6 months" },
+      "metadata": { "source": "direct_message" },
+      "confidence_score": 0.88
+    }
+  },
+  {
+    "id": "eval_005",
+    "input": "From: dev@clientco.com\nTo: tech@company.com\nSubject: API integration broken since update\n\nOur API integration stopped working after your latest update. We are losing data. Phone: 8765432190. This is critical.",
+    "ground_truth": {
+      "basic_info": { "name": null, "email": "dev@clientco.com", "phone": "8765432190", "date": null },
+      "content": {
+        "raw_text": "Our API integration stopped working after your latest update. We are losing data. This is critical.",
+        "cleaned_text": "API integration broken after recent update, causing data loss.",
+        "summary": "Critical API failure post-update with active data loss reported."
+      },
+      "classification": { "intent": "complaint", "category": "technical", "urgency": "high" },
+      "custom_flags": ["api_issue", "urgent", "data_loss"],
+      "entities": { "issue_type": "API integration failure" },
+      "metadata": { "source": "email" },
+      "confidence_score": 0.97
+    }
+  }
+]
