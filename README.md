@@ -173,11 +173,7 @@ Pydantic validation
 
 ---
 
-## 🚀 Deployment
 
-This project is containerized with Docker. See `Dockerfile.backend` and `docker-compose.yml` for deployment configuration.
-
----
 
 ## 📝 Environment Variables
 
